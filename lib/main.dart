@@ -12,11 +12,13 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: const MapScreen(),
-    debugShowCheckedModeBanner: false);
+    return MaterialApp(
+      home: const MapScreen(),
+      debugShowCheckedModeBanner: false,
+    );
   }
 }
 
@@ -65,7 +67,10 @@ class _MapScreenState extends State<MapScreen> {
 
     Position position = await Geolocator.getCurrentPosition();
 
-    _mapController.move(latlong.LatLng(position.latitude, position.longitude), 15.0);
+    _mapController.move(
+      latlong.LatLng(position.latitude, position.longitude),
+      15.0,
+    );
   }
 
   void _handleLongPress(TapPosition _, latlong.LatLng point) async {
@@ -73,19 +78,23 @@ class _MapScreenState extends State<MapScreen> {
     if (type == null) return;
 
     List<Placemark> placemarks = await placemarkFromCoordinates(
-      point.latitude, point.longitude);
-      String address = placemarks.first.street ?? "Alamat tidak dikenal";
+      point.latitude,
+      point.longitude,
+    );
+    String address = placemarks.first.street ?? "Alamat tidak dikenal";
 
-      setState(() {
-        _savedNotes.add(CatatanModel(
+    setState(() {
+      _savedNotes.add(
+        CatatanModel(
           position: point,
-          note: "Catatan baru",
+          note: "Info Lokasi",
           address: address,
           type: type,
-          ));
-      });
+        ),
+      );
+    });
 
-      _savedMarkers();
+    _savedMarkers();
   }
 
   Future<String?> _selectTypeDialog() async {
@@ -135,7 +144,6 @@ class _MapScreenState extends State<MapScreen> {
               ),
               onPressed: () => Navigator.pop(context, "kampus"),
             ),
-            
           ],
         );
       },
@@ -145,15 +153,15 @@ class _MapScreenState extends State<MapScreen> {
   Icon _buildMarkerIcon(String type) {
     switch (type) {
       case "rumah":
-      return Icon(Icons.home, color: Colors.red, size: 35);
+        return Icon(Icons.home, color: Colors.red, size: 35);
       case "toko":
-      return Icon(Icons.store, color: Colors.yellow, size: 35);
+        return Icon(Icons.store, color: Colors.yellow, size: 35);
       case "kantor":
-      return Icon(Icons.home_work, color: Colors.green, size: 35);
+        return Icon(Icons.home_work, color: Colors.green, size: 35);
       case "kampus":
-      return Icon(Icons.home_work, color: Colors.blue[900], size: 35);
+        return Icon(Icons.home_work, color: Colors.blue[900], size: 35);
       default:
-      return Icon(Icons.location_on, color: Colors.blue, size: 35);
+        return Icon(Icons.location_on, color: Colors.blue, size: 35);
     }
   }
 
@@ -168,20 +176,30 @@ class _MapScreenState extends State<MapScreen> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(model.note),
-        content: Text("${model.address}\n{$model.type}"),
+        title: Text(model.note, style: TextStyle(fontWeight: FontWeight.bold)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("Alamat: ${model.address}"),
+            SizedBox(height: 6),
+            Text("Jenis Lokasi: ${model.type}"),
+          ],
+        ),
         actions: [
           TextButton(
-            onPressed: () {_deletemarker(model);
-            Navigator.pop(context);
+            onPressed: () {
+              _deletemarker(model);
+              Navigator.pop(context);
             },
-             child: Text("Hapus"),
-            ),
-            TextButton(onPressed: () => Navigator.pop(context),
+            child: Text("Hapus", style: TextStyle(color: Colors.red)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
             child: Text("Tutup"),
           ),
         ],
-      )
+      ),
     );
   }
 
@@ -204,7 +222,7 @@ class _MapScreenState extends State<MapScreen> {
             markers: _savedNotes.map((n) {
               return Marker(
                 point: n.position,
-                 child: GestureDetector(
+                child: GestureDetector(
                   onTap: () => _showMarkerDetail(n),
                   child: _buildMarkerIcon(n.type),
                 ),
@@ -215,7 +233,7 @@ class _MapScreenState extends State<MapScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _findMyLocation,
-        child: const Icon(Icons.my_location), 
+        child: const Icon(Icons.my_location),
       ),
     );
   }
