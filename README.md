@@ -143,17 +143,17 @@ Fungsi `_loadSavedMarkers()` digunakan untuk memuat marker yang tersimpan ketika
 
 ### Hasil Akhir
 
-- Tampilan Awal Map
-![tampilan awal map](media/tampilan_awal.jpg)
+#### Tampilan Awal Map
+- ![tampilan awal map](media/tampilan_awal.jpg)
 
-- Tampilan Fungsi Find Location
-![findMyLoacation](media/tampilan_find.jpg)
+#### Tampilan Fungsi Find Location
+- ![findMyLoacation](media/tampilan_find.jpg)
 
-- Tampilan Menu Pilihan Jenis Lokasi
-![menu](media/tampilan_menu.jpg)
+#### Tampilan Menu Pilihan Jenis Lokasi
+- ![menu](media/tampilan_menu.jpg)
 
-- Tampilan Marker di Map
-![marker yoman](media/tampilan_marker.jpg)
+#### Tampilan Marker di Map
+- ![marker yoman](media/tampilan_marker.jpg)
 
-- Tampilan Detail Lokasi
-![info lokasi dan hapus](media/info_lokasi.jpg)
+#### Tampilan Detail Lokasi
+- ![info lokasi dan hapus](media/info_lokasi.jpg)
